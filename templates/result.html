@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prediction Result</title>
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    background: linear-gradient(45deg, #000428, #004e92);
+    color: white;
+}
+
+/* Main card */
+.box {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    width: 400px;
+    animation: pop 0.8s ease;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+@keyframes pop {
+    from {transform: scale(0.5); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+h1 {
+    color: #00ffe1;
+    margin-bottom: 10px;
+}
+
+/* Progress bar background */
+.bar {
+    width: 100%;
+    height: 18px;
+    background: #222;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+/* Progress fill */
+.fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ffe1, #00c3ff);
+    width: 0%;
+    transition: width 1.2s ease-in-out;
+}
+
+/* Button */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #00ffe1;
+    color: black;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+a:hover {
+    background: white;
+}
+
+/* Text */
+p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>{{ prediction }}</h1>
+
+    <h2>{{ probability }}% Chance</h2>
+
+    <!-- SAFE: no Jinja inside CSS -->
+    <div class="bar">
+        <div class="fill" id="fillBar"></div>
+    </div>
+
+    <p>{{ explanation }}</p>
+
+    <a href="/">Try Again</a>
+
+</div>
+
+<script>
+    // SAFE JavaScript handling (fix for your error)
+    let prob = {{ probability | tojson }};
+    document.getElementById("fillBar").style.width = prob + "%";
+</script>
+
+</body>
+</html>
